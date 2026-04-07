@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shoestyle</title>
+    <link rel="icon" href="zapatillas.ico" type="image/x-icon">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mi Tienda de Zapatillas</h1>
+        <input type="text" id="buscador" placeholder="Buscar zapatillas...">
+    </header>
+
+    <section class="productos">
+
+        <div class="producto">
+            <img src="https://www.kliper.cl/media/catalog/product/d/c/dc01665022_dc022_1_2.jpg" alt="DC COURT GRAFFIK">
+            <h2>DC COURT GRAFFIK</h2>
+            <p>$79.990</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://static.nike.com/a/images/w_1280,q_auto,f_auto/7bacc81c-b325-4adc-827d-31f75834f321/nike-sb-x-air-jordan-4-pine-green-dr5415-103-release-date.jpg" alt="Nike SB Air Jordan 4">
+            <h2>NIKE SB X AIR JORDAN 4</h2>
+            <p>$499.990</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="https://api-prd.ynk.cl/medias/515Wx515H-BOLD-NIDM0032021-VIEW1.webp?context=bWFzdGVyfGltYWdlc3w4MjkyfGltYWdlL3dlYnB8YURrekwyZzBaaTg1T1RZeE9ESTVORGs0T1RFd0x6VXhOVmQ0TlRFMVNGOUNUMHhFWDA1SlJFMHdNRE15TURJeFgxWkpSVmN4TG5kbFluQXw1NGJkZmQ5NTY1YjFkODExN2VmYTJiZDRkNjM4ZWM1NjA0ZmMyZmU3YmRiMDMxZjUxNGUzZDgwMjA4OTMwMjI2" alt="Nike air max plus tn">
+            <h2>NIKE AIR MAX PLUS TN</h2>
+            <p>$194.990</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1eFqAfdIGUffK-PzMPpke2jQRH7MOMrUbUg&s" alt="Nike Kobe 6">
+            <h2>NIKE KOBE 6</h2>
+            <p>$179.990</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1eFqAfdIGUffK-PzMPpke2jQRH7MOMrUbUg&s" alt="Nike Kobe 6">
+            <h2>NIKE KOBE 6</h2>
+            <p>$179.990</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://indiehoy.com/wp-content/uploads/2021/04/zapatillas.jpg" alt="Adidas Campus 80s">
+            <h2>ADIDAS CAMPUS 80s X SOUTH PARK</h2>
+            <p>$200.000</p>
+            <button class="btn-ver">Comprar</button>
+        </div>
+
+    </section>
+
+    <div id="modal-producto" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar">&times;</span>
+            <div class="modal-flex">
+                <img id="modal-img" src="" alt="">
+                <div class="info-seleccion">
+                    <h2 id="modal-titulo"></h2>
+                    <p id="modal-precio"></p>
+                    
+                    <label>Selecciona Talla:</label>
+                    <select id="talla">
+                        <option>36</option><option>37</option><option>38</option>
+                        <option>39</option><option>40</option><option>41</option>
+                        <option>42</option><option>43</option><option>44</option>
+                    </select>
+
+                    <label>Selecciona Color:</label>
+                    <div class="colores">
+                        <button class="btn-color" style="background: black;"></button>
+                        <button class="btn-color" style="background: white; border: 1px solid #ccc;"></button>
+                        <button class="btn-color" style="background: red;"></button>
+                    </div>
+
+                    <button class="btn-agregar">Añadir al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica del buscador
+        const buscador = document.getElementById('buscador');
+        const productos = document.querySelectorAll('.producto');
+
+        buscador.addEventListener('keyup', (e) => {
+            const texto = e.target.value.toLowerCase();
+            productos.forEach(producto => {
+                const nombreProducto = producto.querySelector('h2').textContent.toLowerCase();
+                producto.classList.toggle('oculto', !nombreProducto.includes(texto));
+            });
+        });
+
+        // Lógica del modal
+        const modal = document.getElementById('modal-producto');
+        const btnCerrar = document.querySelector('.cerrar');
+
+        document.querySelectorAll('.producto button').forEach(boton => {
+            boton.addEventListener('click', (e) => {
+                const card = e.target.closest('.producto');
+                document.getElementById('modal-titulo').innerText = card.querySelector('h2').innerText;
+                document.getElementById('modal-precio').innerText = card.querySelector('p').innerText;
+                document.getElementById('modal-img').src = card.querySelector('img').src;
+                modal.style.display = "block";
+            });
+        });
+
+        btnCerrar.onclick = () => modal.style.display = "none";
+        window.onclick = (event) => { if (event.target == modal) modal.style.display = "none"; }
+    </script>
+</body>
+</html>
